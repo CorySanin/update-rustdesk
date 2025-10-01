@@ -23,6 +23,6 @@ then
     LATEST_URL="https://github.com/rustdesk/rustdesk/releases/download/$VERSION/rustdesk-$VERSION-0-x86_64.pkg.tar.zst"
     wget "$LATEST_URL" -P ~/.config/update-rustdesk/pkg/ || exit 5
     mv ~/.config/update-rustdesk/pkg/rustdesk-$VERSION-0-x86_64.pkg.tar.zst ~/.config/update-rustdesk/pkg/rustdesk-latest.pkg.tar.zst
-    sudo pacman -u ~/.config/update-rustdesk/pkg/rustdesk-latest.pkg.tar.zst || exit 6
+    sudo pacman -U --noconfirm ~/.config/update-rustdesk/pkg/rustdesk-latest.pkg.tar.zst || exit 6
     echo $VERSION > ~/.config/update-rustdesk/version.txt
 fi
